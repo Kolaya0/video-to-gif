@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>视频转 GIF</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>视频转 GIF</h1>
+        <p class="subtitle">在浏览器里完成，视频不会上传到服务器</p>
+      </header>
+
+      <main class="main">
+        <section class="card upload-section">
+          <label class="upload-label" for="file-input">
+            <span class="upload-prompt">点击或拖拽视频到此处</span>
+            <span class="upload-hint">建议 10 秒以内；超过时会请您选择处理方式</span>
+          </label>
+          <input
+            id="file-input"
+            type="file"
+            accept="video/*"
+            hidden
+          />
+          <div id="file-info" class="file-info hidden"></div>
+          <video id="preview" class="preview hidden" controls playsinline></video>
+        </section>
+
+        <section class="card options-section">
+          <h2>导出设置</h2>
+          <div class="field">
+            <label for="quality">清晰度</label>
+            <select id="quality">
+              <option value="low">低 — 文件更小</option>
+              <option value="mid" selected>中 — 推荐</option>
+              <option value="high">高 — 画面更细，文件更大</option>
+            </select>
+            <p class="hint">越高画面越清楚，GIF 体积也会变大</p>
+          </div>
+          <div class="field">
+            <label for="smooth">流畅度</label>
+            <select id="smooth">
+              <option value="low">低 — 略卡顿，省空间</option>
+              <option value="mid" selected>中 — 推荐</option>
+              <option value="high">高 — 更顺滑，处理更久</option>
+            </select>
+            <p class="hint">越高动作越顺，文件更大、转换更慢</p>
+          </div>
+          <div class="field">
+            <label for="speed">播放速度</label>
+            <select id="speed">
+              <option value="0.5">慢放（0.5×）</option>
+              <option value="1" selected>正常（1×）</option>
+              <option value="1.5">稍快（1.5×）</option>
+              <option value="2">快进（2×）</option>
+            </select>
+            <p class="hint">相对原视频的播放快慢</p>
+          </div>
+        </section>
+
+        <section class="actions">
+          <button id="convert-btn" type="button" class="btn primary" disabled>
+            转为 GIF
+          </button>
+          <div id="progress-wrap" class="progress-wrap hidden">
+            <div class="progress-bar">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="progress-text" class="progress-text"></p>
+          </div>
+          <a id="download-link" class="btn success hidden" download="output.gif"
+            >下载 GIF</a
+          >
+        </section>
+
+        <p id="error-msg" class="error hidden"></p>
+      </main>
+
+      <footer class="footer">
+        <small>使用浏览器 Canvas 逐帧生成 GIF，清晰度越高、流畅度越高则耗时越长</small>
+      </footer>
+
+      <div
+        id="duration-modal"
+        class="modal hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="duration-modal-title"
+      >
+        <div class="modal-backdrop"></div>
+        <div class="modal-panel">
+          <h3 id="duration-modal-title">视频超过 10 秒</h3>
+          <p id="duration-modal-desc" class="modal-desc"></p>
+          <div class="modal-actions">
+            <button type="button" id="modal-continue" class="btn primary">
+              继续生成
+            </button>
+            <button type="button" id="modal-reupload" class="btn secondary">
+              重新上传
+            </button>
+          </div>
+          <p class="modal-footnote">
+            「继续生成」将丢弃第 10 秒之后的画面，只把前 10 秒做成 GIF。
+          </p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
